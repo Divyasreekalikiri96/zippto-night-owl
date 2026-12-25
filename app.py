@@ -351,25 +351,7 @@ refunds_copy["original_order_id"] = (
         r"-R$", "", regex=True
     )
 )
-# City-wise Net GMV
 
-st.header("City-wise Net GMV")
-
-# Calculate delivered GMV
-city_gmv = (
-    filtered_orders.groupby("city")["gmv"]
-    .sum()
-    .reset_index(name="Delivered GMV")
-)
-
-# Prepare refund data
-refunds_copy = refunds.copy()
-
-refunds_copy["original_order_id"] = (
-    refunds_copy["order_id"].astype(str).str.replace(
-        r"-R$", "", regex=True
-    )
-)
 
 # Keep only necessary refund columns
 refunds_copy = refunds_copy[
