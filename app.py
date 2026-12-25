@@ -9,6 +9,50 @@ st.set_page_config(
     page_icon="🌙",
     layout="wide"
 )
+st.markdown("""
+<style>
+/* Main dashboard background */
+.stApp {
+    background: linear-gradient(135deg, #0B1220, #111827);
+    color: #F8FAFC;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #111827;
+}
+
+/* KPI metric cards */
+[data-testid="stMetric"] {
+    background: #17243A;
+    border: 1px solid #334155;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #F8FAFC !important;
+}
+
+/* Paragraphs and labels */
+p, label, [data-testid="stMetricLabel"] {
+    color: #CBD5E1;
+}
+
+/* Chart and content containers */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 14px;
+}
+
+/* Accent colour */
+.stButton button {
+    background-color: #8B5CF6;
+    color: white;
+    border-radius: 8px;
+}
+</style>
+""", unsafe_allow_html=True)
 
 @st.cache_data
 def load_data():
@@ -26,6 +70,16 @@ def load_data():
 dashboard_orders, refunds, stores, rider_cost, experiment = load_data()
 
 st.title("🌙 Zippto Night Owl")
+st.markdown("""
+<div style="
+    height: 4px;
+    width: 110px;
+    background: linear-gradient(90deg, #8B5CF6, #C084FC);
+    border-radius: 10px;
+    margin-top: -10px;
+    margin-bottom: 18px;
+"></div>
+""", unsafe_allow_html=True)
 st.subheader("Are late-night orders making or losing money?")
 st.caption("Business Performance Dashboard | 28 Sep – 22 Nov 2026")
 
